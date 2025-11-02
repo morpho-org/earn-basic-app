@@ -14,14 +14,36 @@ module.exports = {
     const bigIntType = schema.getType("BigInt");
 
     if (!bigIntType) {
-      return `export const ${nameVariable} = {};`;
+      return `
+    type BigIntFieldMap = {
+      [key: string]: boolean | BigIntFieldMap;
+    };
+    export const ${nameVariable}: BigIntFieldMap = {};`;
     }
 
     documents.forEach((doc, i) => {
       visit(doc.document, {
         Field(node, _key, _parent, _path, ancestors) {
-          // Start with the root query type and traverse the schema based on the field path
-          let currentType = schema.getQueryType();
+          // Determine the starting type: operation root (query/mutation/subscription) or fragment type
+          let currentType;
+          const opAncestor = ancestors.find((a) => a.kind === "OperationDefinition");
+          if (opAncestor) {
+            if (opAncestor.operation === "mutation") {
+              currentType = schema.getMutationType();
+            } else if (opAncestor.operation === "subscription") {
+              currentType = schema.getSubscriptionType();
+            } else {
+              currentType = schema.getQueryType();
+            }
+          } else {
+            const fragAncestor = ancestors.find((a) => a.kind === "FragmentDefinition");
+            if (fragAncestor && fragAncestor.typeCondition && fragAncestor.typeCondition.name) {
+              currentType = schema.getType(fragAncestor.typeCondition.name.value);
+            } else {
+              currentType = schema.getQueryType();
+            }
+          }
+
           // Traverse through ancestors to reach the current field's type
           for (const ancestor of ancestors) {
             if (
