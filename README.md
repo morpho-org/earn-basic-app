@@ -52,7 +52,7 @@ A reference implementation showcasing how to integrate Morpho Vaults (EARN) into
 ### SDK View
 
 - Real-time position tracking
-- One-click deposits and withdrawals (approvals are handled thanks to the bundler-sdk-viem)
+- One-click deposits and withdrawals (approvals are handled thanks to the bundler sdk viem)
 - Built-in transaction bundling
 - Automatic approval handling
 - Position simulation before execution
