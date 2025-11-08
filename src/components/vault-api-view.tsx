@@ -86,7 +86,10 @@ export function VaultAPIView({ vaultAddress }: { vaultAddress: Address }) {
   if (!vault) {
     return (
       <div className="bg-[#1E1E1E] rounded-lg p-6 border-[1.5px] border-gray-700">
-        <p className="text-gray-400">No vault found at this address</p>
+        <p className="text-gray-400">
+          No vault found at this address:
+          <span className="font-medium break-all ml-2">{vaultAddress}</span>
+        </p>
       </div>
     );
   }
