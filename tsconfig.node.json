@@ -1,24 +1,32 @@
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
-    "target": "ES2022",
-    "lib": ["ES2023"],
-    "module": "ESNext",
-    "skipLibCheck": true,
+    
+    /* Targeting and Modules */
+    "target": "ES2022",                               // Target modern ECMAScript features supported by current Node versions.
+    "lib": ["ES2023"],                                // Include libraries for the latest standard features.
+    "module": "ESNext",                               // Let the bundler (Vite) decide the final module format.
+    "skipLibCheck": true,                             // Speeds up build time by skipping type checks on declaration files in node_modules.
 
-    /* Bundler mode */
-    "moduleResolution": "bundler",
-    "allowImportingTsExtensions": true,
-    "isolatedModules": true,
-    "moduleDetection": "force",
-    "noEmit": true,
+    /* Bundler Mode & Isolation */
+    "moduleResolution": "bundler",                    // Use the bundler's resolution strategy for better optimization.
+    "allowImportingTsExtensions": true,               // Essential for allowing imports with explicit TS extensions in module mode.
+    "isolatedModules": true,                          // Ensures each file can be safely transpiled independently (required for Vite/Babel-like environments).
+    "moduleDetection": "force",                       // Force TS to treat all files as modules, avoiding scope issues.
+    "noEmit": true,                                   // Delegate JavaScript output generation entirely to the bundler (Vite).
 
-    /* Linting */
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    /* Strictness & Linting - Aggressive */
+    "strict": true,                                   // Enable all strict type-checking options.
+    "noUnusedLocals": true,                           // Report errors for unused local variables.
+    "noUnusedParameters": true,                       // Report errors for unused function parameters.
+    "noFallthroughCasesInSwitch": true,               // Prevent accidental fallthrough in switch statements (enforces break).
+    "noUncheckedSideEffectImports": true,             // Ensures side-effect imports are handled safely.
+    
+    /* Added for Compatibility and Safety */
+    "esModuleInterop": true,                          // Better compatibility between CommonJS and ES Modules (Highly recommended).
+    "forceConsistentCasingInFileNames": true,         // Enforce consistent casing for file paths (prevents issues on different OSes).
+    "resolveJsonModule": true,                        // Allows importing .json files as modules.
+    "allowSyntheticDefaultImports": true              // Works with esModuleInterop to improve default import handling.
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts"]                       // Specifies which files TypeScript should include for type checking.
 }
