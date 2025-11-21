@@ -1,13 +1,15 @@
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+    
+    /* Targeting and Modules (Modern Web App) */
     "target": "ES2020",
     "useDefineForClassFields": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
 
-    /* Bundler mode */
+    /* Bundler Mode & Isolation (Vite/Rollup) */
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "isolatedModules": true,
@@ -15,12 +17,16 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
-    /* Linting */
-    "strict": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    /* Added for Compatibility and Safety */
+    "esModuleInterop": true,                          // Ensures smooth interoperation between CJS and ESM module systems.
+    "forceConsistentCasingInFileNames": true,         // Prevents casing issues, crucial for cross-platform development.
+
+    /* Strictness & Linting */
+    "strict": true,                                   // Enables all base strict type-checking options.
+    "noUnusedLocals": true,                           // Flags unused local variables.
+    "noUnusedParameters": true,                       // Flags unused function parameters.
+    "noFallthroughCasesInSwitch": true,               // Enforces break statements in switch cases.
+    "noUncheckedSideEffectImports": true              // Provides safety for side-effect imports.
   },
   "include": ["src", "test/e2e"]
 }
